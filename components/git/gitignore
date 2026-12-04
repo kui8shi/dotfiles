@@ -5,6 +5,7 @@ build
 log
 CLAUDE.md
 .claude
+.codex
 container_build.sh
 .cache
 compile_commands.json

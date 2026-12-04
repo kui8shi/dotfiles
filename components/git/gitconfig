@@ -37,6 +37,10 @@
 	diffFilter = delta --color-only
 [delta]
 	navigate = true    # use n and N to move between diff sections
+	side-by-side = true
+	line-numbers = true
+	tabs = 2
+	whitespace-error-style = 22 reverse
 	# delta detects terminal colors automatically; set one of these to disable auto-detection
 	# dark = true
 	# light = true
@@ -61,3 +65,6 @@
 	path = ~/.gitconfig-kui8shi
 [includeIf "hasconfig:remote.*.url:git@github.com:kui8shi/**"]
 	path = ~/.gitconfig-kui8shi
+[pager]
+	diff = delta
+	show = delta
