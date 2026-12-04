@@ -14,6 +14,8 @@ def get_asset_name():
         return f"nvim-macos-{arch}"
     if system == "Linux":
         return f"nvim-linux-{arch}"
+    if system == "Windows":
+        sys.exit("On Windows install Neovim with: winget install Neovim.Neovim")
     sys.exit(f"Unsupported platform: {system} {machine}")
 
 asset = get_asset_name()
@@ -21,7 +23,7 @@ url = f"https://github.com/neovim/neovim/releases/download/stable/{asset}.tar.gz
 work_dir = tempfile.mkdtemp(prefix="install_nvim_")
 nvim_path = os.path.join(work_dir, asset)
 tar_path = nvim_path + ".tar.gz"
-local_path = os.path.join(os.environ["HOME"], ".local")
+local_path = os.path.join(os.path.expanduser("~"), ".local")
 
 def get_nvim():
     urllib.request.urlretrieve(url, tar_path)

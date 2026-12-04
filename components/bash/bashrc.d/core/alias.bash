@@ -1,14 +1,14 @@
 #alias
 case $(uname) in
-  Darwin*)
+  Darwin*|*BSD*)
     alias ls='ls -FG'
     ;;
-  Linux*)
+  *)
     alias ls='ls -FH --color'
-    alias ll='ls -lAF'
-    alias l='ls'
     ;;
 esac
+alias ll='ls -lAF'
+alias l='ls'
 
 alias la='ls -a'
 alias sl='ls'

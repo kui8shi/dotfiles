@@ -37,7 +37,6 @@ local options = {
     title = true,
     backup = false, --or you can set backupdir where backup files are saved
     swapfile = false,
-    shell = "zsh",
     backupskip = { "/tmp/*" },
     clipboard = "unnamedplus", -- copy yank on clipboard
     number = true, -- don't show line numbers
@@ -66,6 +65,9 @@ local options = {
     termguicolors = true,
     cursorline = true,
 }
+if vim.fn.executable("zsh") == 1 then
+    vim.opt.shell = "zsh"
+end
 vim.opt.shortmess:append("c")
 for k, v in pairs(options) do
     vim.opt[k] = v

@@ -1,5 +1,6 @@
 # auto compile
 function regenbashrc() {
   echo regenbashrc
-  python3 ~/dotfiles/regenbashrc.py
+  # Windows installs python, not python3
+  $(command -v python3 || command -v python) ~/dotfiles/regenbashrc.py
 }

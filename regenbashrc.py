@@ -90,9 +90,11 @@ class BashRc(object):
     def update(self):
         with open_file(self.bashrc_generated_path, 'w') as fp:
             fp.write(self.generate())
-        if not os.path.exists(self.bashrc_generated_path):
+        line = 'source ~/.bashrc.generated\n'
+        current = open_file(self.bashrc_path).read() if os.path.exists(self.bashrc_path) else ''
+        if '.bashrc.generated' not in current:
             with open_file(self.bashrc_path, 'a') as fp:
-                fp.write(f"source {self.bashrc_generated_path}\n")
+                fp.write(line)
 
 def main():
     print('regenbashrc')

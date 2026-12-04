@@ -1,0 +1,2 @@
+# keep LF on Windows checkouts; bash and tmux break on CRLF
+* text=auto eol=lf

@@ -16,6 +16,21 @@ PATH = os.path.dirname(FILEPATH)
 
 CONF_PATH = os.path.join(PATH, 'install.conf')
 COMPONENT_PATH = os.path.join(PATH, 'components')
+PLATFORM = {'win32': 'windows', 'darwin': 'macos'}.get(sys.platform, 'linux')
+
+
+def component_section(conf, component, platform=PLATFORM):
+    # [name.<platform>] replaces [name]; an empty one skips the component there
+    section = '{0}.{1}'.format(component, platform)
+    return section if conf.has_section(section) else component
+
+
+def remove_link(path):
+    # Windows treats a directory symlink as a directory, so os.remove refuses it
+    if os.name == 'nt' and os.path.isdir(path):
+        os.rmdir(path)
+    else:
+        os.remove(path)
 
 
 def test_install(target_paths):
@@ -39,11 +54,16 @@ def install(target_paths, is_debug=False):
         ))
         if not is_debug:
             if os.path.islink(to_path):
-                os.remove(to_path)
+                remove_link(to_path)
             to_dir = os.path.dirname(to_path)
             if not os.path.exists(to_dir):
                 os.makedirs(to_dir)
-            os.symlink(from_path, to_path)
+            try:
+                os.symlink(from_path, to_path, target_is_directory=os.path.isdir(from_path))
+            except OSError:
+                if os.name == 'nt':
+                    logging.error('Symlinks need Developer Mode (Settings > System > For developers) or an admin shell.')
+                raise
 
 
 def get_components(conf, profile_name):
@@ -57,7 +77,7 @@ def get_components(conf, profile_name):
 
 def parse_args(conf):
     profile_names = conf.options('PROFILES')
-    component_names = sorted(set(conf.sections()) - set('PROFILES'))
+    component_names = sorted(s for s in conf.sections() if s != 'PROFILES' and '.' not in s)
 
     try:
         import argparse
@@ -99,14 +119,17 @@ def main():
 
     raw_paths = []
     for component in components:
-        raw_paths += conf.items(component)
+        section = component_section(conf, component)
+        if not conf.options(section):
+            logging.info('skipping {0} on {1}'.format(component, PLATFORM))
+        raw_paths += conf.items(section)
 
     target_paths = []
     for from_path, to_pathes in raw_paths:
-        from_path = from_path.format(**{
+        from_path = os.path.normpath(from_path.format(**{
             'path': COMPONENT_PATH,
-        })
-        to_pathes = [os.path.expanduser(path)for path in to_pathes.splitlines() if path]
+        }))
+        to_pathes = [os.path.normpath(os.path.expanduser(path)) for path in to_pathes.splitlines() if path]
         for to_path in to_pathes:
             target_paths.append((from_path, to_path))
 

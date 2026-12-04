@@ -3,6 +3,8 @@ export XDG_CACHE_HOME=$HOME/.cache
 export XDG_DATA_HOME=$HOME/.local/share
 export XDG_STATE_HOME=$HOME/.local/state
 typeset -TU PATH path && path+=($HOME/.local/bin)
+# Apple Silicon Homebrew; .zshrc re-sources this after path_helper reorders PATH
+[[ -d /opt/homebrew/bin ]] && path=(/opt/homebrew/bin /opt/homebrew/sbin $path)
 typeset -TU XDG_DATA_DIRS data_dirs \
   && data_dirs+=($XDG_DATA_HOME) \
   && data_dirs+=(/usr/share)

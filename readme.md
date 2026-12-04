@@ -9,7 +9,11 @@ $ ./install.py [PROFILE]
 $ ./regenzshrc.py
 ```
 
+On Windows, run it from Git Bash or PowerShell as `py install.py all`, with Developer Mode on so non-admin symlinks work. Install Neovim there with `winget install Neovim.Neovim`.
+
 `install.py` creates symbolic links defined in `install.conf`.
+A `[name.<platform>]` section (`linux`, `macos`, `windows`) replaces `[name]` on that platform, and an empty one skips the component. WSL counts as Linux.
+On native Windows, `zsh`, `tmux`, `kitty`, `env` and `xkb` are skipped and nvim links to `%LOCALAPPDATA%\nvim`. macOS skips `env` and `xkb`.
 `regenzshrc.py` generates `.zshrc` from `zshrc.d/**/*.zsh`. After the first generation, `.zshrc` auto-regenerates when files under `.zshrc.d/` change.
 
 ## Profiles

@@ -1,7 +1,7 @@
 #zsh PROMPT
 
 local sha
-if [ `which sha1sum` ];then
+if (( $+commands[sha1sum] )); then
   sha=sha1sum
 else
   sha=shasum

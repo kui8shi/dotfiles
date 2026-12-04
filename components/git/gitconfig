@@ -49,9 +49,9 @@
 [diff]
         colorMoved = default
 [credential "https://github.com"]
-	helper = !/usr/bin/gh auth git-credential
+	helper = !gh auth git-credential
 [credential "https://gist.github.com"]
-	helper = !/usr/bin/gh auth git-credential
+	helper = !gh auth git-credential
 [oh-my-zsh]
 	git-commit-alias = c690f731618959cba3b85500acee20ebf43e51c1
 [init]
