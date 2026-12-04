@@ -5,26 +5,26 @@ alias root=git-root
 alias gw="git worktree"
 
 # cd to the worktree of a branch; no arg -> pick interactively if fzf exists
-function gwcd() {
+function gd() {
   local branch=$1 dir
   if [[ -z $branch ]]; then
     if (( $+commands[fzf] )); then
       branch=$(git worktree list --porcelain | awk '/^branch /{sub("refs/heads/",""); print $2}' | fzf) || return
     else
-      echo "usage: gwcd <branch>" >&2; return 1
+      echo "usage: gd <branch>" >&2; return 1
     fi
   fi
   dir=$(git worktree list --porcelain | awk -v b="refs/heads/$branch" \
     '/^worktree /{d=$2} /^branch /{if ($2==b) print d}')
-  [[ -n $dir ]] && cd "$dir" || { echo "gwcd: no worktree for branch '$branch'" >&2; return 1; }
+  [[ -n $dir ]] && cd "$dir" || { echo "gd: no worktree for branch '$branch'" >&2; return 1; }
 }
 
-function _gwcd() {
+function _gd() {
   local -a branches
   branches=(${(f)"$(git worktree list --porcelain 2>/dev/null | awk '/^branch /{sub("refs/heads/",""); print $2}')"})
   compadd -- $branches
 }
-compdef _gwcd gwcd
+compdef _gd gd
 
 # Auto-set GH_TOKEN per repo based on remote owner (shell-local, doesn't affect other terminals)
 autoload -Uz add-zsh-hook
